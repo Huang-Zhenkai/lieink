@@ -504,7 +504,7 @@ class BasicLie[
         return Lie(v.T)
 
     @property
-    def inv(self) -> Lie:
+    def inv(self) -> BasicLie:
         v = self._check_assigned()
         return Lie(np.linalg.inv(v))
 

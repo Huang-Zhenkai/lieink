@@ -18,7 +18,7 @@ from lieink.basic_containers import BasicContainer as _BasicContainer
 class Container[T](_BasicContainer[T]):
     def __init__(
         self,
-        content: Iterable[T] | T| type[T] | None = None,
+        content: Iterable[T] | T | type[T] | None = None,
     ):
         super().__init__(content)  # type: ignore
 
@@ -61,7 +61,7 @@ class LieContainer[T: _BasicLie[Any, Any, Any, Any]](_BasicContainer[T]):
         if items is None:
             return []
         if isinstance(items, np.ndarray):
-            items = self.content_type.reshapeb(items)
+            items = self.content_type.reshapeb(items)  # type: ignore
             items = list(items)  # type: ignore
             return items  # type: ignore
         elif isinstance(items, _BasicLie):

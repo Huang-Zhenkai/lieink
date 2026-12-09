@@ -937,7 +937,7 @@ class SE3(_LieGroup[NDArray_4_4, NDArray_4_4, NDArray_N_4_4, NDArray_N_4_4]):
     def invcb(cls, v: NDArray_N_4_4, skip_check: bool = False) -> NDArray_N_4_4:
         v = cls._check_shapeb_and_valueb(v, skip_check=skip_check)
         v_inv = np.zeros(v.shape)
-        v_inv[:,-1,-1] = 1
+        v_inv[:, -1, -1] = 1
         v_inv[:, :3, :3] = v[:, :3, :3].transpose(0, 2, 1)
         v_inv[:, :3, 3:] = -v[:, :3, :3].transpose(0, 2, 1) @ v[:, :3, 3:]
         return v_inv
