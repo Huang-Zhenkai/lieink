@@ -694,6 +694,7 @@ class BasicStewartPlate(ParallelMechanism, ABC):
 
         self.ljc_g = Point3.toPoint4cb(ljc_g)
         self.ujc_e = SE3.invc(initial_pose) @ Point3.toPoint4cb(ujc_g)
+        self.initial_pose = initial_pose
 
         self.z1s_g = z1s
         self.z6s_e = z6s_e
